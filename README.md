@@ -1029,6 +1029,14 @@ Reporter                                 Your Coding Agent
 curl -fsSL "https://raw.githubusercontent.com/Dicklesworthstone/misc_coding_agent_tips_and_scripts/main/gh-issue-decrypt?$(date +%s)" | bash -s -- --install
 ```
 
+**Reviewable install** (read the script before anything runs; `--install` then installs the copy you read, not a fresh download; replace `main` with a commit SHA to pin a version):
+
+```bash
+curl -fsSL -o gh-issue-decrypt "https://raw.githubusercontent.com/Dicklesworthstone/misc_coding_agent_tips_and_scripts/main/gh-issue-decrypt"
+less gh-issue-decrypt
+bash gh-issue-decrypt --install
+```
+
 **For reporters submitting an encrypted issue:**
 
 ```bash

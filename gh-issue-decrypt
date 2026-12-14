@@ -17,6 +17,12 @@
 # One-liner install (with cache buster):
 #   curl -fsSL "https://raw.githubusercontent.com/Dicklesworthstone/misc_coding_agent_tips_and_scripts/main/gh-issue-decrypt?$(date +%s)" | bash -s -- --install
 #
+# Reviewable install (read the script before it runs; --install then
+# installs this exact file, not a fresh download):
+#   curl -fsSL -o gh-issue-decrypt "https://raw.githubusercontent.com/Dicklesworthstone/misc_coding_agent_tips_and_scripts/main/gh-issue-decrypt"
+#   less gh-issue-decrypt
+#   bash gh-issue-decrypt --install
+#
 # Options:
 #   --quiet        Suppress non-error output
 #   --no-gum       Disable gum formatting even if available
@@ -533,15 +539,22 @@ install_self() {
 
     mkdir -p "${HOME}/.local/bin"
 
-    # Try downloading from GitHub (gets the latest version)
-    if curl -fsSL "${PROXY_ARGS[@]}" "$SCRIPT_URL" -o "$dest" 2>/dev/null; then
-        chmod +x "$dest"
-        ok "gh-issue-decrypt installed to $dest"
-    elif [[ -f "$0" ]] && [[ "$0" != "bash" ]] && [[ "$0" != "-bash" ]] && [[ "$0" != "/dev/stdin" ]]; then
-        # Fallback: copy ourselves if running from a file (not a pipe)
+    # Running from a file the user downloaded (and may have reviewed)
+    # installs that exact file. A pipe (`curl … | bash -s`), or the
+    # installed copy updating itself with --force, downloads the latest.
+    local self_file=0
+    if [[ -f "$0" ]] && [[ "$0" != "bash" ]] && [[ "$0" != "-bash" ]] && [[ "$0" != "/dev/stdin" ]] \
+        && ! [[ "$0" -ef "$dest" ]]; then
+        self_file=1
+    fi
+
+    if [[ "$self_file" -eq 1 ]]; then
         cp "$0" "$dest"
         chmod +x "$dest"
-        ok "gh-issue-decrypt installed to $dest (from local copy)"
+        ok "gh-issue-decrypt installed to $dest (from $0)"
+    elif curl -fsSL "${PROXY_ARGS[@]}" "$SCRIPT_URL" -o "$dest" 2>/dev/null; then
+        chmod +x "$dest"
+        ok "gh-issue-decrypt installed to $dest"
     else
         # Last resort: we're running from a pipe, download failed
         warn "Could not save gh-issue-decrypt to $dest"

@@ -15,6 +15,15 @@ description: >-
 curl -fsSL "https://raw.githubusercontent.com/Dicklesworthstone/misc_coding_agent_tips_and_scripts/main/gh-issue-decrypt?$(date +%s)" | bash -s -- --install
 ```
 
+To review the script before it runs, download it, read it, then run that
+file; `--install` installs the copy you read, not a fresh download:
+```bash
+curl -fsSL -o gh-issue-decrypt "https://raw.githubusercontent.com/Dicklesworthstone/misc_coding_agent_tips_and_scripts/main/gh-issue-decrypt"
+less gh-issue-decrypt
+bash gh-issue-decrypt --install
+```
+To pin a version, replace `main` in the URL with a commit SHA.
+
 ## What Do You Need?
 
 | Goal | Command |
